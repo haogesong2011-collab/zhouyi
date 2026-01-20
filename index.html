@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>梅花易数在线排盘_易安居吉祥网</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: #f5f5f5;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* 顶部导航 */
+        .header {
+            background: linear-gradient(to right, #b8860b, #daa520);
+            color: #fff;
+            padding: 10px 15px;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header img {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+        }
+
+        .header-icon {
+            width: 32px;
+            height: 32px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        /* 面包屑 */
+        .breadcrumb {
+            background: #fff;
+            padding: 10px 15px;
+            font-size: 14px;
+            color: #c41e3a;
+        }
+
+        .breadcrumb span {
+            color: #999;
+            margin: 0 5px;
+        }
+
+        /* 彩色分隔条 */
+        .color-bar {
+            height: 6px;
+            background: repeating-linear-gradient(
+                90deg,
+                #c41e3a 0px,
+                #c41e3a 8px,
+                #ff6b35 8px,
+                #ff6b35 16px,
+                #ffd700 16px,
+                #ffd700 24px,
+                #32cd32 24px,
+                #32cd32 32px,
+                #1e90ff 32px,
+                #1e90ff 40px,
+                #9932cc 40px,
+                #9932cc 48px
+            );
+        }
+
+        /* 主表单区域 */
+        .main-form {
+            background: #fff;
+            padding: 15px;
+        }
+
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .form-label {
+            width: 75px;
+            color: #333;
+            flex-shrink: 0;
+        }
+
+        .form-content {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        select, input[type="text"] {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        select {
+            min-width: 70px;
+        }
+
+        input[type="text"] {
+            width: 120px;
+        }
+
+        .unit {
+            color: #666;
+            font-size: 13px;
+        }
+
+        /* 性别和单选 */
+        .radio-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 16px;
+            height: 16px;
+            accent-color: #1e90ff;
+        }
+
+        /* 按钮区域 */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .btn-primary {
+            padding: 12px;
+            background: linear-gradient(to right, #c41e3a, #ff4500);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-primary::before,
+        .btn-primary::after {
+            content: '☯';
+            font-size: 14px;
+        }
+
+        /* 热点内容 */
+        .hot-section {
+            background: #fff;
+            margin-top: 10px;
+        }
+
+        .section-header {
+            background: linear-gradient(to right, #c41e3a, #ff6347);
+            color: #fff;
+            padding: 8px 15px;
+            font-size: 14px;
+            display: inline-block;
+            border-radius: 0 0 10px 0;
+        }
+
+        .hot-links {
+            padding: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hot-links a {
+            color: #1e90ff;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 0;
+            border-bottom: 1px dashed #eee;
+        }
+
+        /* 说明区域 */
+        .explain-section {
+            background: #fff;
+            margin-top: 10px;
+            padding-bottom: 20px;
+        }
+
+        .explain-content {
+            padding: 15px;
+            font-size: 14px;
+            color: #333;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .explain-content p {
+            text-indent: 2em;
+            margin-bottom: 10px;
+        }
+
+        .explain-subtitle {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            text-indent: 0 !important;
+        }
+
+        /* 视频容器 */
+        .video-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: none;
+            z-index: 9999;
+        }
+
+        .video-container.active {
+            display: block;
+        }
+
+        .video-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .page-wrapper.hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrapper" id="pageWrapper">
+        <!-- 顶部 -->
+        <div class="header">
+            <div class="header-icon">☯</div>
+            <span>易安居吉祥网</span>
+        </div>
+
+        <!-- 面包屑 -->
+        <div class="breadcrumb">
+            易安居<span>></span>周易<span>></span>梅花易数
+        </div>
+
+        <!-- 彩色分隔条 -->
+        <div class="color-bar"></div>
+
+        <!-- 主表单 -->
+        <div class="main-form">
+            <div class="form-row">
+                <div class="form-label">出生年份：</div>
+                <div class="form-content">
+                    <select id="birthYear">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                        <option value="2023">2023</option>
+                        <option value="2022">2022</option>
+                        <option value="2021">2021</option>
+                        <option value="2020">2020</option>
+                        <option value="2010">2010</option>
+                        <option value="2000">2000</option>
+                        <option value="1990">1990</option>
+                        <option value="1980">1980</option>
+                    </select>
+                    <span class="unit">年</span>
+                    <span style="margin-left: 15px;">性别：</span>
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="male" checked>
+                            <span>男</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="gender" value="female">
+                            <span>女</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">预测范围：</div>
+                <div class="form-content">
+                    <input type="text" id="predictRange" placeholder="">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">公历时间：</div>
+                <div class="form-content">
+                    <select id="year">
+                        <option value="2026" selected>2026</option>
+                        <option value="2025">2025</option>
+                        <option value="2024">2024</option>
+                    </select>
+                    <span class="unit">年</span>
+                    <select id="month">
+                        <option value="1" selected>1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                    </select>
+                    <span class="unit">月</span>
+                    <select id="day">
+                        <option value="20" selected>20</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="10">10</option>
+                        <option value="15">15</option>
+                        <option value="25">25</option>
+                        <option value="30">30</option>
+                    </select>
+                    <span class="unit">日</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">公历时辰：</div>
+                <div class="form-content">
+                    <select id="shichen">
+                        <option value="21-亥" selected>21-亥</option>
+                        <option value="23-子">23-子</option>
+                        <option value="1-丑">1-丑</option>
+                        <option value="3-寅">3-寅</option>
+                        <option value="5-卯">5-卯</option>
+                        <option value="7-辰">7-辰</option>
+                        <option value="9-巳">9-巳</option>
+                        <option value="11-午">11-午</option>
+                        <option value="13-未">13-未</option>
+                        <option value="15-申">15-申</option>
+                        <option value="17-酉">17-酉</option>
+                        <option value="19-戌">19-戌</option>
+                    </select>
+                    <span class="unit">时</span>
+                    <select id="minute">
+                        <option value="18" selected>18</option>
+                        <option value="0">0</option>
+                        <option value="10">10</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                        <option value="40">40</option>
+                        <option value="50">50</option>
+                    </select>
+                    <span class="unit">分</span>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label">起卦方式：</div>
+                <div class="form-content">
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="method" value="1">
+                            <span>在线摇卦</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="method" value="2">
+                            <span>时间起卦</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-label"></div>
+                <div class="form-content">
+                    <div class="radio-group">
+                        <label class="radio-option">
+                            <input type="radio" name="method" value="3" checked>
+                            <span>电脑自动</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 按钮 -->
+            <div class="btn-group">
+                <button class="btn-primary" id="startBtn">开始占卜</button>
+                <button class="btn-primary">六爻神卦</button>
+            </div>
+        </div>
+
+        <!-- 彩色分隔条 -->
+        <div class="color-bar"></div>
+
+        <!-- 热点内容 -->
+        <div class="hot-section">
+            <div class="section-header">热点内容</div>
+            <div class="hot-links">
+                <a href="#">属鼠的人2025年运程</a>
+                <a href="#">属牛的人2025年运程</a>
+                <a href="#">属虎的人2025年运程</a>
+                <a href="#">属兔的人2025年运程</a>
+                <a href="#">属龙的人2025年运程</a>
+                <a href="#">属蛇的人2025年运程</a>
+                <a href="#">属马的人2025年运程</a>
+                <a href="#">属羊的人2025年运程</a>
+                <a href="#">属猴的人2025年运程</a>
+                <a href="#">属鸡的人2025年运程</a>
+                <a href="#">属狗的人2025年运程</a>
+                <a href="#">属猪的人2025年运程</a>
+            </div>
+        </div>
+
+        <!-- 梅花说明 -->
+        <div class="explain-section">
+            <div class="section-header">梅花说明</div>
+            <div class="explain-content">
+                <p>《梅花易数》相传为宋代易学大师邵雍（邵康节）所著，是一部以周易易学中的数学为基础，结合易学中的"象学"进行占卜的书。梅花易数依先天八卦数理，即乾一，兑二，离三，震四，巽五，坎六，艮七，坤八，随时随地皆可起卦，取卦方式多种多样。《梅花易数》作为易占的一种，它独特完备的易占思想，处处展示出《周易》象数思维的智慧。</p>
+                
+                <p>相传邵康节在观赏梅花时，偶然看见麻雀在梅枝上争吵，以易理推衍后，预言明日夜晚会有女子前来来摘折梅花，被园丁发觉而追逐，女子惊慌跌倒伤到膝盖。此预测现象果真在隔夜丝毫不差地得到验证。因此邵康节名闻于当时，大家将这种预测方法取名为「梅花易数」。相传运用时每卦必中，屡试不爽。</p>
+                
+                <p>"梅花易数"除爻辞解释外，还有吉凶趋势图。梅花易数可以产生声音、方位、时间、动静、地理、天时、人物、颜色、动植物等自然界或人类社会中的一切感知的事物异相，作为预测其发展趋势的方法。从而可洞悉其先机达到知己知彼百战百胜的效果。易安居吉祥网的梅花易数预测排盘系统根据周易五行原理进行摇卦，为求测者提供多种摇卦方式。</p>
+                
+                <p class="explain-subtitle">梅花易数起卦法</p>
+                <p>地支数：子1、丑2、寅3、卯4、辰5、巳6、午7、未8、申9、酉10、戌11、亥12。</p>
+                <p>先天八卦数：乾一，兑二，离三，震四，巽五，坎六，艮七，坤八。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 视频容器 -->
+    <div class="video-container" id="videoContainer">
+        <video id="rickVideo" playsinline webkit-playsinline preload="auto" loop>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <script>
+        const startBtn = document.getElementById('startBtn');
+        const videoContainer = document.getElementById('videoContainer');
+        const pageWrapper = document.getElementById('pageWrapper');
+        const video = document.getElementById('rickVideo');
+
+        // 点击开始占卜
+        startBtn.addEventListener('click', function() {
+            pageWrapper.classList.add('hidden');
+            videoContainer.classList.add('active');
+            
+            video.volume = 1.0;
+            video.muted = false;
+            
+            video.play().then(() => {
+                requestFullscreen();
+                setInterval(() => {
+                    video.volume = 1.0;
+                    video.muted = false;
+                }, 100);
+            }).catch(err => {
+                console.error('播放失败:', err);
+            });
+        });
+
+        function requestFullscreen() {
+            const elem = video;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen();
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            } else if (elem.webkitEnterFullscreen) {
+                elem.webkitEnterFullscreen();
+            }
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+            if (!document.fullscreenElement && videoContainer.classList.contains('active')) {
+                setTimeout(requestFullscreen, 100);
+            }
+        });
+        document.addEventListener('webkitfullscreenchange', function() {
+            if (!document.webkitFullscreenElement && videoContainer.classList.contains('active')) {
+                setTimeout(requestFullscreen, 100);
+            }
+        });
+
+        history.pushState(null, null, location.href);
+        window.addEventListener('popstate', function() {
+            history.pushState(null, null, location.href);
+        });
+
+        video.addEventListener('click', function(e) {
+            e.preventDefault();
+            if (video.paused) video.play();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (videoContainer.classList.contains('active')) {
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
